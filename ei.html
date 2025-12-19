@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .upload-btn {
+      margin: 15px 0;
+      background: #ffdd57;
+      color: #333;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .upload-btn:hover {
+      transform: scale(1.05);
+      background: #ffe680;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    img {
+      margin-top: 15px;
+      max-width: 100%;
+      border-radius: 15px;
+      display: none;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>โย้ว</h1>
+    <p>กดเลือกรูปมาโชว์ แล้วจะรู้ว่าเจ้าของเว็บหล่อแค่ไหน</p>
+    <p>กลับหน้า home <a href="index.html">index</a>. </p>
+
+    <label class="upload-btn">
+      📸 เลือกรูปมาจร้า
+      <input type="file" accept="image/*" onchange="previewImage(event)">
+    </label>
+
+    <img id="preview">
+
+    <div class="footer">
+      เลือกรูปมาโชว์ได้เฉย ๆ ไม่มีไร
+    </div>
+  </div>
+
+  <script>
+    function previewImage(event) {
+      const img = document.getElementById('preview');
+      const file = event.target.files[0];
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
